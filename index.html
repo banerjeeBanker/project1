@@ -72,7 +72,24 @@ label{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}input,sele
 <div class="w hero"><div class="hg"><div><h1>Borrow Smart. Invest Better. <em>Grow Confidently.</em></h1><p>Whether you're planning for your child's future, a home, marriage, retirement or long-term wealth, start by understanding what you're working towards.</p><div class="row"><button class="btn" data-c>Start Your Financial Health Check</button><a class="btn o" href="#goals">Explore Your Goals</a></div><div class="facts"><div><b>18+ years</b>Banking &amp; financial services</div><div><b>Loans, Investments and Insurance</b>Options weighed together</div><div><b>ARN 365129</b>AMFI registered MFD</div></div></div><div class="gc" id="gc"></div></div>
 <div class="flow"><div><b>01</b>Today<small>Where you stand</small></div><div><b>02</b>Goals<small>What matters</small></div><div><b>03</b>Plan<small>The journey</small></div><div><b>04</b>Future<small>Reviewed as life changes</small></div></div></div>
 <div class="segw"><div class="w"><div class="eye" style="text-align:center;margin-bottom:10px">What would you like to explore?</div><div class="seg"><button class="on" data-p="inv" onclick="sw('inv',1)">Asset Planning</button><button data-p="loan" onclick="sw('loan',1)">Loans</button><button data-p="ins" onclick="sw('ins',1)">Insurance</button></div></div></div>
-<div id="p-inv" class="pane"><section id="mkt" style="padding:28px 0 0"><div class="w"><div class="mk"><div class="mkh"><b>Market snapshot</b><span class="tag" id="mst"></span></div><div class="g2"><div id="tv1" class="tvc"><div class="fb">NIFTY 50: the live chart loads when the site runs on your own domain. <a href="https://www.nseindia.com" target="_blank" rel="noopener">NSE India</a></div></div><div id="tv2" class="tvc"><div class="fb">SENSEX: the live chart loads when the site runs on your own domain. <a href="https://www.bseindia.com" target="_blank" rel="noopener">BSE India</a></div></div></div><p class="sans note">Index levels come from free TradingView widgets and are usually delayed. They are for information only and not a basis for trading decisions.</p></div></div></section><section id="goals"><div class="w"><div class="eye">Plan for what matters</div><h2>What are you planning for?</h2><p class="lead">Choose a goal to open a short, illustrative planner. No product is suggested.</p><div class="grid" id="gg"></div></div></section>
+<div id="p-inv" class="pane"><section id="mkt" style="padding:28px 0 0"><div class="w"><div class="mk"><div class="mkh"><b>Market snapshot</b><span class="tag" id="mst"></span></div><div class="g2"><div class="tvc"><div class="fb"><b>NIFTY 50</b><br><a href="https://www.tradingview.com/symbols/NSE-NIFTY/" target="_blank" rel="noopener">Open NIFTY 50 on TradingView</a></div></div><div class="tvc tradingview-widget-container">
+<div class="tradingview-widget-container__widget" style="height:300px"></div>
+<div class="fb tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/BSE-SENSEX/" target="_blank" rel="noopener nofollow">Open SENSEX on TradingView</a></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+{
+  "symbol": "BSE:SENSEX",
+  "interval": "D",
+  "timezone": "Asia/Kolkata",
+  "locale": "en",
+  "style": "3",
+  "autosize": true,
+  "allow_symbol_change": false,
+  "hide_top_toolbar": true,
+  "hide_side_toolbar": true,
+  "hide_volume": true
+}
+</script>
+</div></div><p class="sans note">TradingView index data may be delayed and is provided for information only.</p></div></div></section><section id="goals"><div class="w"><div class="eye">Plan for what matters</div><h2>What are you planning for?</h2><p class="lead">Choose a goal to open a short, illustrative planner. No product is suggested.</p><div class="grid" id="gg"></div></div></section>
 <section style="background:var(--card);border-block:1px solid var(--line)"><div class="w"><div class="eye">Advisory approach</div><h2>Your goals come first. Products come later.</h2><p class="lead">A simple six-step path, the same for every conversation.</p><div class="sp" id="st"></div></div></section>
 <section><div class="w"><div class="eye">Life stages</div><h2>Where are you in your financial journey?</h2><p class="lead"></p><div class="row" id="ls"></div><div class="card" style="margin-top:18px" id="lsr"></div></div></section>
 <section style="background:var(--card);border-block:1px solid var(--line)"><div class="w"><div class="eye">Life goals dashboard · sample data</div><h2>My Financial Goals</h2><p class="lead">A conceptual prototype of how your goals could be tracked together.</p><div class="card"><div class="tw"><table id="dt"></table></div></div></div></section>
@@ -297,8 +314,13 @@ H('#rtb',`<div class="rth"><div><div class="eye" style="margin:0 0 6px">RBI poli
 rtr();if(CFG.api)fetch(CFG.api+'/rates').then(r=>r.json()).then(j=>{RATES={...RATES,...j};rtr()}).catch(()=>{});
 /* market snapshot (free TradingView widgets; load on a normal website) */
 function mst(){const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),d=t.getDay(),m=t.getHours()*60+t.getMinutes(),o=d>0&&d<6&&m>=555&&m<=930,e=$('#mst');if(e){e.textContent=o?'Market open · 9:15 AM to 3:30 PM IST':'Market closed';e.className='tag '+(o?'':'w2')}}
-function tvw(id,sym){const c=$('#'+id),s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';s.async=true;s.innerHTML=JSON.stringify({symbol:sym,width:'100%',height:225,locale:'en',dateRange:'1D',colorTheme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',isTransparent:true,autosize:false,largeChartUrl:''});const w=document.createElement('div');w.className='tradingview-widget-container';w.append(s);c.append(w);setTimeout(()=>{if(c.querySelector('iframe')){const f=c.querySelector('.fb');if(f)f.style.display='none'}},5000)}
-if(CFG.api)document.querySelectorAll('footer a[onclick^="admin"]').forEach(a=>a.remove());mst();setInterval(mst,6e4);tvw('tv1','NSE:NIFTY');tvw('tv2','BSE:SENSEX');
+if(CFG.api)document.querySelectorAll('footer a[onclick^="admin"]').forEach(a=>a.remove());
+mst();
+setInterval(mst,60000);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)mst();
+});
+window.addEventListener('pageshow',mst);
 /* capital gains */
 const CGR=[['Listed shares and equity-oriented mutual funds (STT paid)','20%','12.5% on gains above ₹1.25 lakh a year','More than 12 months'],['Debt mutual funds and other specified mutual funds (bought on or after 1 April 2023)','Slab rate','Slab rate, with no long-term benefit','Always slab'],['Listed bonds, debentures and NCDs','Slab rate','12.5%, no indexation','More than 12 months'],['Unlisted bonds and debentures','Slab rate','Slab rate','Always slab'],['Gold, unlisted shares and most other assets','Slab rate','12.5%, no indexation','More than 24 months'],['Land and buildings','Slab rate','12.5% without indexation. For property bought before 23 July 2024, resident individuals and HUFs may choose 20% with indexation','More than 24 months'],['PMS','As per the underlying securities','As per the underlying securities','As per the underlying securities'],['Cat III AIF','Usually taxed at the fund level; investor treatment varies','—','Take tax advice']];
 H('#cgtb','<tr><th>Investment<th>Short-term gain (STCG)<th>Long-term gain (LTCG)<th>Long-term if held</tr>'+CGR.map(r=>`<tr><td>${r[0]}<td>${r[1]}<td>${r[2]}<td>${r[3]}</tr>`).join(''));
